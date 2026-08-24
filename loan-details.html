@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loan Details | LoanSaathi</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 17px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #1457d9;
+        }
+
+        .logo span {
+            color: #10a36a;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0d47c7, #1769e8);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.06);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+        }
+
+        .loan-summary {
+            background: #eef4ff;
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 11px 0;
+            border-bottom: 1px solid #dce5f8;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row strong {
+            color: #1457d9;
+        }
+
+        .check {
+            display: flex;
+            gap: 12px;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .check-icon {
+            color: #10a36a;
+            font-weight: bold;
+        }
+
+        .documents {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .document {
+            background: #f8f9fc;
+            padding: 15px;
+            border-radius: 9px;
+        }
+
+        .apply {
+            width: 100%;
+            background: #10a36a;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .notice {
+            background: #fff8e6;
+            border: 1px solid #f0dfad;
+            color: #665522;
+            padding: 18px;
+            border-radius: 11px;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        footer {
+            background: #101828;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            color: #aeb7c7;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        @media(max-width:750px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .documents {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="nav">
+
+        <div class="logo">
+            Loan<span>Saathi</span>
+        </div>
+
+        <a href="loans.html">
+            ← Loan Options
+        </a>
+
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>Personal Loan Details</h1>
+
+    <p>
+        Loan की eligibility और जरूरी जानकारी
+    </p>
+
+</section>
+
+
+<div class="container">
+
+    <div class="grid">
+
+
+        <div>
+
+            <div class="card">
+
+                <h2>💰 Loan Summary</h2>
+
+                <div class="loan-summary">
+
+                    <div class="summary-row">
+                        <span>Loan Amount</span>
+                        <strong>₹1,000 – ₹50,000</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Tenure</span>
+                        <strong>1 – 12 Months</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Interest / APR</span>
+                        <strong>As per lender</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Processing Fee</span>
+                        <strong>As per lender</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Approval</span>
+                        <strong>Subject to eligibility</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>✅ Basic Eligibility</h2>
+
+                <div class="check">
+                    <span class="check-icon">✓</span>
+                    <span>Applicant को संबंधित lender की age requirement पूरी करनी होगी।</span>
+                </div>
+
+                <div class="check">
+                    <span class="check-icon">✓</span>
+                    <span>Valid identity और address documents की आवश्यकता हो सकती है।</span>
+                </div>
+
+                <div class="check">
+                    <span class="check-icon">✓</span>
+                    <span>Income और repayment capacity lender द्वारा देखी जा सकती है।</span>
+                </div>
+
+                <div class="check">
+                    <span class="check-icon">✓</span>
+                    <span>Credit history lender की eligibility assessment में शामिल हो सकती है।</span>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>📄 सामान्य Documents</h2>
+
+                <div class="documents">
+
+                    <div class="document">
+                        🪪 Identity Proof
+                    </div>
+
+                    <div class="document">
+                        🏠 Address Proof
+                    </div>
+
+                    <div class="document">
+                        🏦 Bank Account Details
+                    </div>
+
+                    <div class="document">
+                        💼 Income Information
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <div class="card">
+
+                <h2>📊 EMI Example</h2>
+
+                <div class="loan-summary">
+
+                    <div class="summary-row">
+                        <span>Example Amount</span>
+                        <strong>₹50,000</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Example Rate</span>
+                        <strong>9% p.a.</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Example Tenure</span>
+                        <strong>12 Months</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Estimated EMI</span>
+                        <strong>≈ ₹4,374</strong>
+                    </div>
+
+                </div>
+
+                <p style="color:#697386;line-height:1.6;font-size:13px;">
+                    यह केवल illustrative calculation है।
+                    वास्तविक EMI lender की final terms के अनुसार होगी।
+                </p>
+
+                <a
+    href="apply.html"
+    class="apply"
+    style="
+        display:block;
+        text-align:center;
+        text-decoration:none;
+    "
+>
+    Check Eligibility →
+</a>
+
+            </div>
+
+
+            <div class="notice">
+
+                <strong>महत्वपूर्ण सूचना</strong><br><br>
+
+                LoanSaathi स्वयं loan provider नहीं है और
+                loan approval की गारंटी नहीं देता। वास्तविक
+                interest rate, APR, fees, eligibility और
+                approval संबंधित lender की official terms
+                पर निर्भर करेंगे।
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <strong>LoanSaathi</strong>
+
+    <p>
+        © 2026 LoanSaathi. All rights reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+    function applyNow() {
+
+        alert(
+            "जब verified lender उपलब्ध होगा, यहाँ उसका official application page खुलेगा।"
+        );
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LoanSaathi | Personal Loan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e8ebf2;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1150px;
+            margin: auto;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #1457d9;
+        }
+
+        .logo span {
+            color: #10a36a;
+        }
+
+        .menu {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #394150;
+            font-weight: 600;
+        }
+
+        .menu a:hover {
+            color: #1457d9;
+        }
+
+        .header-btn {
+            background: #1457d9;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(135deg, #0d47c7, #1769e8);
+            color: white;
+            padding: 70px 20px 120px;
+        }
+
+        .hero-content {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #8ff0c5;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            opacity: .92;
+            margin-bottom: 25px;
+        }
+
+        .hero-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .point {
+            background: rgba(255,255,255,.12);
+            padding: 10px 15px;
+            border-radius: 30px;
+        }
+
+        /* CALCULATOR */
+
+        .calculator {
+            background: white;
+            color: #172033;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.18);
+        }
+
+        .calculator h2 {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .calculator-subtitle {
+            color: #697386;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            margin-bottom: 25px;
+        }
+
+        .field-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .field-top label {
+            font-weight: bold;
+        }
+
+        .value {
+            color: #1457d9;
+            font-weight: 800;
+            font-size: 19px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .tenures {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
+        }
+
+        .tenure {
+            padding: 11px 5px;
+            border: 1px solid #dce1ea;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .tenure.active {
+            background: #1457d9;
+            color: white;
+            border-color: #1457d9;
+        }
+
+        .emi-result {
+            background: #f0f5ff;
+            padding: 20px;
+            border-radius: 13px;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .emi-result small {
+            color: #657086;
+        }
+
+        .emi-result h3 {
+            color: #1457d9;
+            font-size: 34px;
+            margin-top: 5px;
+        }
+
+        .result-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .mini-result {
+            background: #f8f9fc;
+            padding: 13px;
+            border-radius: 9px;
+            text-align: center;
+        }
+
+        .mini-result small {
+            color: #737c8e;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .apply-btn {
+            width: 100%;
+            border: none;
+            background: #10a36a;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 18px;
+            cursor: pointer;
+        }
+
+        /* FEATURES */
+
+        .section {
+            max-width: 1150px;
+            margin: auto;
+            padding: 65px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #697386;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .feature {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 15px;
+            border: 1px solid #e7eaf0;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 14px;
+        }
+
+        .feature h3 {
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: #687386;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* LOAN TYPES */
+
+        .loan-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .loan-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e7eaf0;
+        }
+
+        .loan-card h3 {
+            margin: 12px 0 8px;
+        }
+
+        .loan-card p {
+            color: #687386;
+            line-height: 1.5;
+        }
+
+        .loan-card a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #1457d9;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* STEPS */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .number {
+            width: 45px;
+            height: 45px;
+            background: #eaf1ff;
+            color: #1457d9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .step h3 {
+            margin: 15px 0 8px;
+        }
+
+        .step p {
+            color: #687386;
+            line-height: 1.5;
+        }
+
+        /* DISCLAIMER */
+
+        .disclaimer {
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            background: #fff8e6;
+            border: 1px solid #f2dfaa;
+            padding: 22px;
+            border-radius: 12px;
+            color: #665522;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101828;
+            color: white;
+            padding: 45px 20px 25px;
+        }
+
+        .footer-content {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #aeb7c7;
+            line-height: 1.6;
+        }
+
+        footer a {
+            display: block;
+            color: #aeb7c7;
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            max-width: 1150px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #293244;
+            color: #98a2b3;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .loan-types {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .menu {
+                display: none;
+            }
+
+            .header-btn {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .calculator {
+                padding: 20px;
+            }
+
+            .tenures {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="navbar">
+
+        <div class="logo">
+            Loan<span>Saathi</span>
+        </div>
+
+        <ul class="menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#loans">Loans</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <a href="#calculator" class="header-btn">
+            Check EMI
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div>
+
+            <h1>
+                अपनी जरूरत के लिए
+                <span>Loan Options</span>
+                देखें
+            </h1>
+
+            <p>
+                ₹1,000 से ₹50,000 तक की राशि और
+                1 से 12 महीने की अवधि के लिए
+                अनुमानित EMI calculate करें।
+            </p>
+
+            <div class="hero-points">
+
+                <div class="point">✓ EMI Calculator</div>
+                <div class="point">✓ Loan Comparison</div>
+                <div class="point">✓ Transparent Information</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CALCULATOR -->
+
+        <div class="calculator" id="calculator">
+
+            <h2>💰 EMI Calculator</h2>
+
+            <p class="calculator-subtitle">
+                अपनी राशि और अवधि चुनें
+            </p>
+
+
+            <div class="field">
+
+                <div class="field-top">
+
+                    <label>Loan Amount</label>
+
+                    <span class="value" id="amountValue">
+                        ₹10,000
+                    </span>
+
+                </div>
+
+                <input
+                    type="range"
+                    id="amount"
+                    min="1000"
+                    max="50000"
+                    step="500"
+                    value="10000"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <div class="field-top">
+
+                    <label>Annual Interest Rate</label>
+
+                    <span class="value" id="rateValue">
+                        9%
+                    </span>
+
+                </div>
+
+                <input
+                    type="range"
+                    id="rate"
+                    min="8"
+                    max="9"
+                    step="0.1"
+                    value="9"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <div class="field-top">
+                    <label>Loan Tenure</label>
+                </div>
+
+                <div class="tenures">
+
+                    <button class="tenure" data-month="1">1 माह</button>
+                    <button class="tenure" data-month="2">2 माह</button>
+                    <button class="tenure" data-month="3">3 माह</button>
+                    <button class="tenure" data-month="6">6 माह</button>
+                    <button class="tenure active" data-month="12">12 माह</button>
+
+                </div>
+
+            </div>
+
+
+            <div class="emi-result">
+
+                <small>Estimated Monthly EMI</small>
+
+                <h3 id="emi">₹0</h3>
+
+            </div>
+
+
+            <div class="result-row">
+
+                <div class="mini-result">
+
+                    <small>Total Interest</small>
+
+                    <strong id="interest">₹0</strong>
+
+                </div>
+
+                <div class="mini-result">
+
+                    <small>Total Repayment</small>
+
+                    <strong id="total">₹0</strong>
+
+                </div>
+
+            </div>
+
+
+            <button class="apply-btn" onclick="checkOptions()">
+                Loan Options देखें →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <h2>क्यों LoanSaathi?</h2>
+
+        <p>Loan से जुड़ी जानकारी एक जगह</p>
+
+    </div>
+
+
+    <div class="features">
+
+        <div class="feature">
+
+            <div class="feature-icon">🧮</div>
+
+            <h3>EMI Calculator</h3>
+
+            <p>
+                Loan amount और tenure के आधार पर
+                estimated EMI calculate करें।
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🔍</div>
+
+            <h3>Compare Options</h3>
+
+            <p>
+                उपलब्ध loan options की terms और
+                charges की तुलना करें।
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">📋</div>
+
+            <h3>Clear Information</h3>
+
+            <p>
+                Interest, APR, fees और eligibility
+                जैसी जानकारी स्पष्ट रूप से देखें।
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">📱</div>
+
+            <h3>Mobile Friendly</h3>
+
+            <p>
+                वेबसाइट mobile, tablet और computer
+                सभी पर आसानी से इस्तेमाल करें।
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOAN TYPES -->
+
+<section class="section" id="loans">
+
+    <div class="section-title">
+
+        <h2>Loan Categories</h2>
+
+        <p>अपनी जरूरत के अनुसार विकल्प देखें</p>
+
+    </div>
+
+
+    <div class="loan-types">
+
+        <div class="loan-card">
+
+            <div class="feature-icon">💵</div>
+
+            <h3>Small Personal Loan</h3>
+
+            <p>
+                छोटी जरूरतों के लिए उपलब्ध personal
+                loan options की जानकारी।
+            </p>
+
+            <a href="#calculator">
+                EMI Calculate →
+            </a>
+
+        </div>
+
+
+        <div class="loan-card">
+
+            <div class="feature-icon">🏦</div>
+
+            <h3>Loan Comparison</h3>
+
+            <p>
+                अलग-अलग lenders की interest rate,
+                fees और terms की तुलना करें।
+            </p>
+
+            <a href="#calculator">
+                Compare →
+            </a>
+
+        </div>
+
+
+        <div class="loan-card">
+
+            <div class="feature-icon">🧾</div>
+
+            <h3>Eligibility Check</h3>
+
+            <p>
+                Loan लेने से पहले basic eligibility
+                requirements समझें।
+            </p>
+
+            <a href="#calculator">
+                Check Now →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section" id="how">
+
+    <div class="section-title">
+
+        <h2>कैसे काम करता है?</h2>
+
+        <p>सिर्फ 3 आसान steps</p>
+
+    </div>
+
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="number">1</div>
+
+            <h3>Amount चुनें</h3>
+
+            <p>
+                ₹1,000 से ₹50,000 तक अपनी
+                required amount चुनें।
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">2</div>
+
+            <h3>EMI देखें</h3>
+
+            <p>
+                1, 2, 3, 6 या 12 महीने की
+                estimated EMI देखें।
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">3</div>
+
+            <h3>Options देखें</h3>
+
+            <p>
+                उपलब्ध lender options की
+                eligibility और terms देखें।
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+
+<div class="disclaimer">
+
+    <strong>महत्वपूर्ण सूचना:</strong><br>
+
+    यह वेबसाइट स्वयं loan देने या loan approval की गारंटी देती।
+    EMI calculator में दिखाई गई interest rate केवल illustrative calculation
+    के लिए है। वास्तविक interest rate, APR, processing fee, eligibility,
+    tenure और approval संबंधित lender की terms पर निर्भर करेंगे।
+    किसी भी financial product के लिए आवेदन करने से पहले lender की
+    official terms और Key Fact Statement (KFS) ध्यानपूर्वक पढ़ें।
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer id="about">
+
+    <div class="footer-content">
+
+        <div>
+
+            <h3>LoanSaathi</h3>
+
+            <p>
+                Loan और EMI से जुड़ी जानकारी,
+                calculation और comparison को
+                आसान बनाने वाला information platform।
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#loans">Loans</a>
+            <a href="#how">How It Works</a>
+            <a href="#calculator">EMI Calculator</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>Important</h3>
+
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms</a>
+            <a href="#">Disclaimer</a>
+            <a href="#">Contact</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 LoanSaathi. All rights reserved.
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    const amount = document.getElementById("amount");
+    const rate = document.getElementById("rate");
+
+    const amountValue = document.getElementById("amountValue");
+    const rateValue = document.getElementById("rateValue");
+
+    const emi = document.getElementById("emi");
+    const interest = document.getElementById("interest");
+    const total = document.getElementById("total");
+
+    let months = 12;
+
+
+    function money(number) {
+
+        return "₹" +
+            Math.round(number).toLocaleString("en-IN");
+
+    }
+
+
+    function calculate() {
+
+        const P = Number(amount.value);
+
+        const annualRate = Number(rate.value);
+
+        const r = annualRate / 12 / 100;
+
+        let monthlyEMI;
+
+
+        if (r === 0) {
+
+            monthlyEMI = P / months;
+
+        } else {
+
+            monthlyEMI =
+                P * r *
+                Math.pow(1 + r, months) /
+                (Math.pow(1 + r, months) - 1);
+
+        }
+
+
+        const repayment = monthlyEMI * months;
+
+        const totalInterest = repayment - P;
+
+
+        amountValue.textContent = money(P);
+
+        rateValue.textContent =
+            annualRate.toFixed(1) + "%";
+
+
+        emi.textContent = money(monthlyEMI);
+
+        interest.textContent =
+            money(totalInterest);
+
+        total.textContent =
+            money(repayment);
+
+    }
+
+
+    amount.addEventListener("input", calculate);
+
+    rate.addEventListener("input", calculate);
+
+
+    document.querySele

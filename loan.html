@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loan Options | LoanSaathi</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+header{
+    background:white;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.nav{
+    max-width:1100px;
+    margin:auto;
+    padding:17px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    color:#1457d9;
+}
+
+.logo span{
+    color:#10a36a;
+}
+
+.nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+}
+
+.hero{
+    background:linear-gradient(135deg,#0d47c7,#1769e8);
+    color:white;
+    padding:50px 20px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    opacity:.9;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:35px 20px;
+}
+
+.admin-link{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 15px;
+    background:#101828;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:13px;
+}
+
+.filter{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.filters{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+select{
+    padding:12px;
+    border:1px solid #d5dae5;
+    border-radius:8px;
+    background:white;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    border:1px solid #e4e8ef;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    gap:10px;
+}
+
+.lender{
+    font-size:20px;
+    font-weight:800;
+}
+
+.tag{
+    background:#e8f7ef;
+    color:#087443;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.detail{
+    background:#f7f8fb;
+    padding:13px;
+    border-radius:9px;
+}
+
+.detail small{
+    display:block;
+    color:#697386;
+    margin-bottom:5px;
+}
+
+.detail strong{
+    font-size:16px;
+}
+
+.description{
+    color:#626b7b;
+    line-height:1.5;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.apply{
+    display:block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    border:none;
+    padding:14px;
+    border-radius:9px;
+    background:#1457d9;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.empty{
+    background:white;
+    padding:40px 20px;
+    text-align:center;
+    border-radius:15px;
+    color:#697386;
+}
+
+.notice{
+    background:#fff8e6;
+    border:1px solid #f0dfad;
+    color:#665522;
+    padding:20px;
+    border-radius:12px;
+    margin-top:30px;
+    line-height:1.6;
+    font-size:13px;
+}
+
+footer{
+    background:#101828;
+    color:white;
+    padding:30px;
+    text-align:center;
+    margin-top:30px;
+}
+
+@media(max-width:700px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+    <div class="logo">
+        Loan<span>Saathi</span>
+    </div>
+
+    <a href="index.html">
+        ← Home
+    </a>
+
+</div>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>Loan Options</h1>
+
+    <p>
+        उपलब्ध loan products की तुलना करें
+    </p>
+
+</section>
+
+
+<div class="container">
+
+<a href="admin.html" class="admin-link">
+    ⚙️ Admin Panel
+</a>
+
+
+<div class="filter">
+
+    <h3>🔎 Loan Filter</h3>
+
+    <div class="filters">
+
+        <select id="amountFilter">
+
+            <option value="all">
+                सभी Amount
+            </option>
+
+            <option value="1000">
+                ₹1,000+
+            </option>
+
+            <option value="10000">
+                ₹10,000+
+            </option>
+
+            <option value="25000">
+                ₹25,000+
+            </option>
+
+            <option value="50000">
+                ₹50,000
+            </option>
+
+        </select>
+
+
+        <select id="tenureFilter">
+
+            <option value="all">
+                सभी Tenure
+            </option>
+
+            <option value="1">
+                1 Month
+            </option>
+
+            <option value="3">
+                3 Months
+            </option>
+
+            <option value="6">
+                6 Months
+            </option>
+
+            <option value="12">
+                12 Months
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+
+<div id="offersContainer" class="cards"></div>
+
+
+<div class="notice">
+
+<strong>महत्वपूर्ण:</strong><br>
+
+LoanSaathi स्वयं loan approve या disburse नहीं करता।
+Loan approval संबंधित lender की eligibility और
+terms पर निर्भर करता है। Interest rate, APR,
+processing fee और अन्य charges lender की official
+terms के अनुसार होंगे।
+
+</div>
+
+</div>
+
+
+<footer>
+
+<strong>LoanSaathi</strong>
+
+<p>
+© 2026 LoanSaathi. Information platform only.
+</p>
+
+</footer>
+
+
+<script>
+
+let offers =
+    JSON.parse(
+        localStorage.getItem("loanOffers")
+    ) || [];
+
+
+const container =
+    document.getElementById("offersContainer");
+
+
+const amountFilter =
+    document.getElementById("amountFilter");
+
+
+const tenureFilter =
+    document.getElementById("tenureFilter");
+
+
+function escapeHtml(value){
+
+    return String(value)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+
+function showOffers(){
+
+    offers =
+        JSON.parse(
+            localStorage.getItem("loanOffers")
+        ) || [];
+
+
+    const amount =
+        amountFilter.value;
+
+    const tenure =
+        tenureFilter.value;
+
+
+    let filtered =
+        offers.filter(
+            function(offer){
+
+                if(offer.status !== "active"){
+                    return false;
+                }
+
+
+                if(amount !== "all"){
+
+                    if(
+                        Number(offer.maxAmount)
+                        <
+                        Number(amount)
+                    ){
+
+                        return false;
+
+                    }
+
+                }
+
+
+                if(tenure !== "all"){
+
+                    if(
+                        Number(offer.minTenure)
+                        >
+                        Number(tenure)
+                        ||
+                        Number(offer.maxTenure)
+                        <
+                        Number(tenure)
+                    ){
+
+                        return false;
+
+                    }
+
+                }
+
+
+                return true;
+
+            }
+        );
+
+
+    container.innerHTML = "";
+
+
+    if(filtered.length === 0){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <h3>अभी कोई active loan offer नहीं है</h3>
+
+                <p style="margin-top:8px;">
+                    Admin Panel से verified loan offer जोड़ें।
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    filtered.forEach(
+        function(offer){
+
+            const card =
+                document.createElement("div");
+
+            card.className = "card";
+
+
+            card.innerHTML = `
+
+                <div class="card-top">
+
+                    <div class="lender">
+                        ${escapeHtml(offer.lender)}
+                    </div>
+
+                    <div class="tag">
+                        ACTIVE
+                    </div>
+
+                </div>
+
+
+                <div class="details">
+
+                    <div class="detail">
+
+                        <small>
+                            Loan Amount
+                        </small>
+
+                        <strong>
+                            ₹${Number(
+                                offer.minAmount
+                            ).toLocaleString("en-IN")}
+                            -
+                            ₹${Number(
+                                offer.maxAmount
+                            ).toLocaleString("en-IN")}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <small>
+                            Tenure
+                        </small>
+
+                        <strong>
+                            ${offer.minTenure}
+                            -
+                            ${offer.maxTenure}
+                            Months
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <small>
+                            Interest / APR
+                        </small>
+
+                        <strong>
+                            ${escapeHtml(
+                                offer.interestRate
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <small>
+                            Processing Fee
+                        </small>
+
+                        <strong>
+                            ${escapeHtml(
+                                offer.processingFee
+                            )}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <p class="description">
+
+                    <strong>
+                        Eligibility:
+                    </strong>
+
+                    ${escapeHtml(
+                        offer.eligibility
+                    )}
+
+                </p>
+
+
+                <a
+                    class="apply"
+                    href="${escapeHtml(
+                        offer.applyUrl
+                    )}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Apply / View Official Offer →
+                </a>
+
+            `;
+
+
+            container.appendChild(card);
+
+        }
+    );
+
+}
+
+
+amountFilter.addEventListener(
+    "change",
+    showOffers
+);
+
+
+tenureFilter.addEventListener(
+    "change",
+    showOffers
+);
+
+
+showOffers();
+
+</script>
+
+</body>
+</html>

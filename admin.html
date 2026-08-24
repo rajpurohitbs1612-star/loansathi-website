@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LoanSaathi Admin Panel</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6fa;
+    color:#172033;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:240px;
+    height:100vh;
+    background:#101828;
+    color:white;
+    padding:25px 18px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+    margin-bottom:35px;
+}
+
+.logo span{
+    color:#35d08a;
+}
+
+.menu a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:13px 14px;
+    border-radius:8px;
+    margin-bottom:7px;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:#1d2939;
+    color:white;
+}
+
+.main{
+    margin-left:240px;
+    padding:25px;
+}
+
+.topbar{
+    background:white;
+    padding:18px 22px;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.admin{
+    color:#667085;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat{
+    background:white;
+    padding:22px;
+    border-radius:13px;
+    border:1px solid #e5e7eb;
+}
+
+.stat small{
+    color:#667085;
+}
+
+.stat h2{
+    margin-top:8px;
+    color:#155eef;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    border:1px solid #e5e7eb;
+    margin-bottom:25px;
+}
+
+.card h2{
+    margin-bottom:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:17px;
+}
+
+.field label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.field input,
+.field select,
+.field textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d0d5dd;
+    border-radius:8px;
+    font-size:14px;
+}
+
+.field textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.buttons{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+}
+
+button{
+    border:0;
+    border-radius:8px;
+    padding:12px 18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.save{
+    background:#155eef;
+    color:white;
+}
+
+.clear{
+    background:#eaecf0;
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:900px;
+}
+
+th,
+td{
+    padding:13px;
+    border-bottom:1px solid #eaecf0;
+    text-align:left;
+}
+
+th{
+    background:#f9fafb;
+}
+
+.status{
+    padding:5px 9px;
+    border-radius:15px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.active{
+    background:#dcfae6;
+    color:#087443;
+}
+
+.inactive{
+    background:#fee4e2;
+    color:#b42318;
+}
+
+.edit{
+    background:#eaf1ff;
+    color:#155eef;
+    margin-right:5px;
+}
+
+.delete{
+    background:#fee4e2;
+    color:#b42318;
+}
+
+.toggle{
+    background:#fff8e6;
+    color:#8a6116;
+}
+
+.notice{
+    background:#fff8e6;
+    border:1px solid #f0dfad;
+    color:#665522;
+    padding:16px;
+    border-radius:10px;
+    line-height:1.5;
+    margin-bottom:25px;
+}
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:200px;
+    }
+
+    .main{
+        margin-left:200px;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:650px){
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+        padding:15px;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        Loan<span>Saathi</span>
+    </div>
+
+    <div class="menu">
+
+        <a href="#" class="active">
+            📊 Dashboard
+        </a>
+
+        <a href="#add">
+            ➕ Add Loan
+        </a>
+
+        <a href="#offers">
+            💰 Loan Offers
+        </a>
+
+        <a href="index.html">
+            🌐 View Website
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <div class="topbar">
+
+        <div>
+            <h2>Admin Dashboard</h2>
+            <div class="admin">
+                LoanSaathi Management
+            </div>
+        </div>
+
+        <div>
+            👤 Admin
+        </div>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <section class="dashboard">
+
+        <div class="stat">
+            <small>Total Offers</small>
+            <h2 id="totalOffers">0</h2>
+        </div>
+
+        <div class="stat">
+            <small>Active Offers</small>
+            <h2 id="activeOffers">0</h2>
+        </div>
+
+        <div class="stat">
+            <small>Inactive Offers</small>
+            <h2 id="inactiveOffers">0</h2>
+        </div>
+
+        <div class="stat">
+            <small>Applications</small>
+            <h2>0</h2>
+        </div>
+
+    </section>
+
+
+    <div class="notice">
+
+        <strong>Important:</strong>
+
+        यह अभी local demo admin panel है।
+        इसमें केवल verified lender information डालें।
+        वास्तविक customer financial information को इस
+        unsecured demo में store न करें।
+
+    </div>
+
+
+    <!-- ADD / EDIT -->
+
+    <section class="card" id="add">
+
+        <h2 id="formTitle">
+            ➕ Add Loan Offer
+        </h2>
+
+        <form id="loanForm">
+
+            <input
+                type="hidden"
+                id="editId"
+            >
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label>Lender Name</label>
+
+                    <input
+                        type="text"
+                        id="lender"
+                        placeholder="Verified lender name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Status</label>
+
+                    <select id="status">
+
+                        <option value="active">
+                            Active
+                        </option>
+
+                        <option value="inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Minimum Loan</label>
+
+                    <input
+                        type="number"
+                        id="minAmount"
+                        min="0"
+                        placeholder="1000"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Maximum Loan</label>
+
+                    <input
+                        type="number"
+                        id="maxAmount"
+                        min="0"
+                        placeholder="50000"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Minimum Tenure (Months)</label>
+
+                    <input
+                        type="number"
+                        id="minTenure"
+                        min="1"
+                        placeholder="1"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Maximum Tenure (Months)</label>
+
+                    <input
+                        type="number"
+                        id="maxTenure"
+                        min="1"
+                        placeholder="12"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Interest / APR</label>
+
+                    <input
+                        type="text"
+                        id="interestRate"
+                        placeholder="As per lender"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Processing Fee</label>
+
+                    <input
+                        type="text"
+                        id="processingFee"
+                        placeholder="As per lender"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>Eligibility</label>
+
+                    <textarea
+                        id="eligibility"
+                        placeholder="Age, income, employment etc."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>Official Application URL</label>
+
+                    <input
+                        type="url"
+                        id="applyUrl"
+                        placeholder="https://official-lender-website..."
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    class="save"
+                >
+                    💾 Save Offer
+                </button>
+
+                <button
+                    type="button"
+                    class="clear"
+                    onclick="clearForm()"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- OFFERS -->
+
+    <section class="card" id="offers">
+
+        <h2>💰 Loan Offers</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Lender</th>
+                        <th>Amount</th>
+                        <th>Tenure</th>
+                        <th>Interest/APR</th>
+                        <th>Fee</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="offersTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+let offers =
+    JSON.parse(
+        localStorage.getItem("loanOffers")
+    ) || [];
+
+
+const form =
+    document.getElementById("loanForm");
+
+
+form.addEventListener(
+    "submit",
+    function(event){
+
+        event.preventDefault();
+
+
+        const editId =
+            document.getElementById("editId").value;
+
+
+        const offer = {
+
+            id:
+                editId ||
+                Date.now().toString(),
+
+            lender:
+                document.getElementById("lender").value.trim(),
+
+            status:
+                document.getElementById("status").value,
+
+            minAmount:
+                Number(
+                    document.getElementById("minAmount").value
+                ),
+
+            maxAmount:
+                Number(
+                    document.getElementById("maxAmount").value
+                ),
+
+            minTenure:
+                Number(
+                    document.getElementById("minTenure").value
+                ),
+
+            maxTenure:
+                Number(
+                    document.getElementById("maxTenure").value
+                ),
+
+            interestRate:
+                document.getElementById("interestRate").value.trim(),
+
+            processingFee:
+                document.getElementById("processingFee").value.trim(),
+
+            eligibility:
+                document.getElementById("eligibility").value.trim(),
+
+            applyUrl:
+                document.getElementById("applyUrl").value.trim()
+
+        };
+
+
+        if(
+            offer.minAmount >
+            offer.maxAmount
+        ){
+
+            alert(
+                "Minimum loan maximum loan से ज्यादा नहीं हो सकता।"
+            );
+
+            return;
+
+        }
+
+
+        if(
+            offer.minTenure >
+            offer.maxTenure
+        ){
+
+            alert(
+                "Minimum tenure maximum tenure से ज्यादा नहीं हो सकता।"
+            );
+
+            return;
+
+        }
+
+
+        if(editId){
+
+            const index =
+                offers.findIndex(
+                    item => item.id === editId
+                );
+
+            if(index !== -1){
+
+                offers[index] = offer;
+
+            }
+
+        }else{
+
+            offers.push(offer);
+
+        }
+
+
+        saveData();
+
+        clearForm();
+
+        render();
+
+        alert("Loan offer save हो गया।");
+
+    }
+);
+
+
+function saveData(){
+
+    localStorage.setItem(
+        "loanOffers",
+        JSON.stringify(offers)
+    );
+
+}
+
+
+function render(){
+
+    const table =
+        document.getElementById("offersTable");
+
+
+    table.innerHTML = "";
+
+
+    offers.forEach(
+        function(offer){
+
+            const row =
+                document.createElement("tr");
+
+
+            const statusClass =
+                offer.status === "active"
+                ? "active"
+                : "inactive";
+
+
+            const statusText =
+                offer.status === "active"
+                ? "Active"
+                : "Inactive";
+
+
+            row.innerHTML = `
+
+                <td>
+                    <strong>
+                        ${escapeHtml(offer.lender)}
+                    </strong>
+                </td>
+
+                <td>
+                    ₹${Number(
+                        offer.minAmount
+                    ).toLocaleString("en-IN")}
+                    -
+                    ₹${Number(
+                        offer.maxAmount
+                    ).toLocaleString("en-IN")}
+                </td>
+
+                <td>
+                    ${offer.minTenure}
+                    -
+                    ${offer.maxTenure} Months
+                </td>
+
+                <td>
+                    ${escapeHtml(
+                        offer.interestRate
+                    )}
+                </td>
+
+                <td>
+                    ${escapeHtml(
+                        offer.processingFee
+                    )}
+                </td>
+
+                <td>
+                    <span class="status ${statusClass}">
+                        ${statusText}
+                    </span>
+                </td>
+
+                <td>
+
+                    <button
+                        class="edit"
+                        onclick="editOffer('${offer.id}')"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        class="toggle"
+                        onclick="toggleOffer('${offer.id}')"
+                    >
+                        Toggle
+                    </button>
+
+                    <button
+                        class="delete"
+                        onclick="deleteOffer('${offer.id}')"
+                    >
+                        Delete
+                    </button>
+
+                </td>
+            `;
+
+
+            table.appendChild(row);
+
+        }
+    );
+
+
+    updateStats();
+
+}
+
+
+function editOffer(id){
+
+    const offer =
+        offers.find(
+            item => item.id === id
+        );
+
+
+    if(!offer){
+
+        return;
+
+    }
+
+
+    document.getElementById("editId").value =
+        offer.id;
+
+    document.getElementById("lender").value =
+        offer.lender;
+
+    document.getElementById("status").value =
+        offer.status;
+
+    document.getElementById("minAmount").value =
+        offer.minAmount;
+
+    document.getElementById("maxAmount").value =
+        offer.maxAmount;
+
+    document.getElementById("minTenure").value =
+        offer.minTenure;
+
+    document.getElementById("maxTenure").value =
+        offer.maxTenure;
+
+    document.getElementById("interestRate").value =
+        offer.interestRate;
+
+    document.getElementById("processingFee").value =
+        offer.processingFee;
+
+    document.getElementById("eligibility").value =
+        offer.eligibility;
+
+    document.getElementById("applyUrl").value =
+        offer.applyUrl;
+
+
+    document.getElementById("formTitle").textContent =
+        "✏️ Edit Loan Offer";
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function deleteOffer(id){
+
+    const confirmDelete =
+        confirm(
+            "क्या आप यह loan offer delete करना चाहते हैं?"
+        );
+
+
+    if(!confirmDelete){
+
+        return;
+
+    }
+
+
+    offers =
+        offers.filter(
+            item => item.id !== id
+        );
+
+
+    saveData();
+
+    render();
+
+}
+
+
+function toggleOffer(id){
+
+    const offer =
+        offers.find(
+            item => item.id === id
+        );
+
+
+    if(!offer){
+
+        return;
+
+    }
+
+
+    offer.status =
+        offer.status === "active"
+        ? "inactive"
+        : "active";
+
+
+    saveData();
+
+    render();
+
+}
+
+
+function clearForm(){
+
+    form.reset();
+
+    document.getElementById("editId").value =
+        "";
+
+    document.getElementById("formTitle").textContent =
+        "➕ Add Loan Offer";
+
+}
+
+
+function updateStats(){
+
+    const total =
+        offers.length;
+
+
+    const active =
+        offers.filter(
+            item => item.status === "active"
+        ).length;
+
+
+    const inactive =
+        offers.filter(
+            item => item.status === "inactive"
+        ).length;
+
+
+    document.getElementById("totalOffers")
+        .textContent = total;
+
+    document.getElementById("activeOffers")
+        .textContent = active;
+
+    document.getElementById("inactiveOffers")
+        .textContent = inactive;
+
+}
+
+
+function escapeHtml(value){
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+}
+
+
+render();
+
+</script>
+
+</body>
+</html>

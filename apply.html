@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Eligibility | LoanSaathi</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 17px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #1457d9;
+        }
+
+        .logo span {
+            color: #10a36a;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0d47c7, #1769e8);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .hero h1 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.07);
+        }
+
+        .form-card h2 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #697386;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5dae5;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #1457d9;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .amount-box {
+            background: #eef4ff;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .amount-box strong {
+            color: #1457d9;
+            font-size: 23px;
+        }
+
+        .consent {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin: 20px 0;
+            font-size: 13px;
+            color: #697386;
+            line-height: 1.5;
+        }
+
+        .consent input {
+            width: auto;
+            margin-top: 3px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            background: #10a36a;
+            color: white;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            background: #ecfdf3;
+            border: 1px solid #b7ebce;
+            padding: 20px;
+            border-radius: 12px;
+            color: #075e38;
+            line-height: 1.6;
+        }
+
+        .warning {
+            margin-top: 20px;
+            background: #fff8e6;
+            border: 1px solid #f0dfad;
+            padding: 18px;
+            border-radius: 11px;
+            color: #665522;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            margin-top: 30px;
+            background: #101828;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            margin-top: 8px;
+            color: #aeb7c7;
+            font-size: 13px;
+        }
+
+        @media(max-width:600px) {
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="nav">
+
+        <div class="logo">
+            Loan<span>Saathi</span>
+        </div>
+
+        <a href="loan-details.html">
+            ← Back
+        </a>
+
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>Loan Eligibility Check</h1>
+
+    <p>Basic information भरकर available options देखें</p>
+
+</section>
+
+
+<div class="container">
+
+    <div class="form-card">
+
+        <h2>📝 Basic Details</h2>
+
+        <p class="subtitle">
+            यह केवल preliminary eligibility check है।
+            Final approval संबंधित lender करेगा।
+        </p>
+
+
+        <div class="amount-box">
+
+            <div>Requested Loan Amount</div>
+
+            <strong id="amountText">₹10,000</strong>
+
+        </div>
+
+
+        <form id="loanForm">
+
+
+            <div class="field">
+
+                <label>आपकी उम्र</label>
+
+                <input
+                    type="number"
+                    id="age"
+                    min="18"
+                    max="70"
+                    placeholder="उदाहरण: 25"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>आपकी रोजगार स्थिति</label>
+
+                <select id="employment" required>
+
+                    <option value="">
+                        Select करें
+                    </option>
+
+                    <option value="salaried">
+                        Salaried
+                    </option>
+
+                    <option value="self">
+                        Self Employed / Business
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="row">
+
+                <div class="field">
+
+                    <label>मासिक आय</label>
+
+                    <input
+                        type="number"
+                        id="income"
+                        placeholder="₹"
+                        min="0"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>अनुमानित मासिक खर्च</label>
+
+                    <input
+                        type="number"
+                        id="expense"
+                        placeholder="₹"
+                        min="0"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Loan Tenure</label>
+
+                <select id="tenure" required>
+
+                    <option value="">
+                        Select करें
+                    </option>
+
+                    <option value="1">1 Month</option>
+                    <option value="2">2 Months</option>
+                    <option value="3">3 Months</option>
+                    <option value="6">6 Months</option>
+                    <option value="12">12 Months</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="consent">
+
+                <input
+                    type="checkbox"
+                    id="consent"
+                    required
+                >
+
+                <label for="consent">
+                    मैं समझता/समझती हूँ कि यह केवल
+                    preliminary information है और loan
+                    approval की guarantee नहीं है।
+                </label>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Check Loan Options →
+            </button>
+
+        </form>
+
+
+        <div class="result" id="result">
+
+            <strong>✓ Basic check complete</strong>
+
+            <p id="resultText"></p>
+
+        </div>
+
+
+        <div class="warning">
+
+            <strong>Privacy & Security:</strong><br>
+
+            इस demo form में Aadhaar number, PAN number,
+            bank password, OTP या UPI PIN जैसी sensitive
+            जानकारी न डालें। वास्तविक lender को जानकारी
+            देते समय केवल उसकी official secure website/app
+            का उपयोग करें।
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <strong>LoanSaathi</strong>
+
+    <p>
+        © 2026 LoanSaathi. Information platform only.
+    </p>
+
+</footer>
+
+
+<script>
+
+    const form = document.getElementById("loanForm");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const age =
+            Number(document.getElementById("age").value);
+
+        const income =
+            Number(document.getElementById("income").value);
+
+        const expense =
+            Number(document.getElementById("expense").value);
+
+        const tenure =
+            document.getElementById("tenure").value;
+
+        const employment =
+            document.getElementById("employment").value;
+
+        const result =
+            document.getElementById("result");
+
+        const resultText =
+            document.getElementById("resultText");
+
+
+        if (age < 18) {
+
+            result.style.display = "block";
+
+            resultText.textContent =
+                "आपकी उम्र 18 वर्ष से कम है। संबंधित lender की age eligibility अलग हो सकती है।";
+
+            return;
+        }
+
+
+        const availableIncome =
+            income - expense;
+
+
+        result.style.display = "block";
+
+
+        if (availableIncome <= 0) {
+
+            resultText.textContent =
+                "आपकी दी गई income और expenses के आधार पर अभी suitable loan option दिखाना उचित नहीं है।";
+
+        } else {
+
+            resultText.textContent =
+                "आपकी basic information दर्ज हो गई है। Final eligibility lender की अपनी policy, income, credit history और अन्य criteria पर निर्भर करेगी।";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
